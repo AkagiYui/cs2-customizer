@@ -25,6 +25,9 @@ jobs:
       - name: 安装依赖
         run: python -m pip install -r requirements-ci.txt -r requirements-build.txt -c requirements.lock.txt
 
+      - name: 同步依赖锁文件（补齐缺失的 fonttools 条目）
+        run: python build_tools/freeze_release_deps.py
+
       - name: 构建 onefile 单文件产物
         run: python build_tools/build_release.py --mode onefile --no-obfuscate --without-bundled-assets
 
